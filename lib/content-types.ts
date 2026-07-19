@@ -1,0 +1,107 @@
+// Modelo de conteúdo do portfólio.
+// Tudo que aparece nas páginas públicas vem daqui e é editável pelo /admin.
+
+export type MediaItem = {
+  type: "video" | "image";
+  url: string;
+  // pathname interno no storage (usado para eventual remoção); opcional para mídia externa
+  pathname?: string;
+};
+
+export type Highlight = {
+  label: string;
+  value: string;
+};
+
+// ---------------------------------------------------------------------------
+// Áreas de atuação (as 4 "linhas de serviço" exibidas na tela de Projetos).
+// O `id` é estável (usado em filtros/URLs); o `label` é o que aparece na tela.
+// ---------------------------------------------------------------------------
+export type ProjectGroupId = "sites" | "dados" | "automacoes-ia" | "sistemas";
+
+export const PROJECT_GROUPS: { id: ProjectGroupId; label: string }[] = [
+  { id: "sites", label: "Sites" },
+  { id: "dados", label: "Dados" },
+  { id: "automacoes-ia", label: "Automações & IA" },
+  { id: "sistemas", label: "Sistemas" },
+];
+
+export type Project = {
+  id: string;
+  year: string;
+  title: string;
+  // Área de atuação para o filtro da tela de Projetos.
+  group?: ProjectGroupId;
+  // Rótulo descritivo livre exibido no card (ex: "Business Intelligence").
+  category: string;
+  shortDesc: string;
+  longDesc: string;
+  // tags de tecnologia exibidas no card (opcional; derivadas de shortDesc se ausente)
+  tags?: string[];
+  // mídia principal exibida no card (vídeo ou imagem)
+  cover?: MediaItem;
+  // mídia extra exibida ao abrir os detalhes
+  gallery: MediaItem[];
+  highlights: Highlight[];
+  liveUrl?: string; // link do site/produto no ar ("meus sites")
+  repoUrl?: string; // link do repositório
+  featured: boolean; // aparece na home
+  createdAt: string; // ISO
+};
+
+export type Experience = {
+  id: string;
+  role: string;
+  company: string;
+  period: string; // ex: "2022 — 2024"
+  description: string;
+  media: MediaItem[];
+  createdAt: string; // ISO
+};
+
+export type Content = {
+  projects: Project[];
+  experiences: Experience[];
+};
+
+export const EMPTY_CONTENT: Content = {
+  projects: [],
+  experiences: [],
+};
+
+/**
+ * Tags de tecnologia de um projeto. Usa `tags` se existir; caso contrário
+ * deriva de `shortDesc` quebrando por separadores comuns (•, |, ,) — mas só
+ * quando o resumo parece uma lista de tecnologias (sem frases longas).
+ */
+/**
+ * Área de atuação de um projeto. Usa `group` se definido; caso contrário
+ * infere a partir do texto de `category` (compatibilidade com dados antigos).
+ * Fallback final: "sistemas".
+ */
+export function projectGroup(p: Project): ProjectGroupId {
+  if (p.group) return p.group;
+  const c = (p.category || "").toLowerCase();
+  if (/(site|landing|web ?site|institucional|e-?commerce|loja)/.test(c))
+    return "sites";
+  if (/(dado|bi|business intelligence|dashboard|power ?bi|anal[íi]tic)/.test(c))
+    return "dados";
+  if (/(automa|ia|a\.i|intelig[êe]ncia)/.test(c)) return "automacoes-ia";
+  return "sistemas";
+}
+
+export function groupLabel(id: ProjectGroupId): string {
+  return PROJECT_GROUPS.find((g) => g.id === id)?.label ?? id;
+}
+
+export function projectTags(p: Project): string[] {
+  if (p.tags && p.tags.length > 0) return p.tags;
+  const raw = p.shortDesc || "";
+  const parts = raw
+    .split(/[•|,]/)
+    .map((s) => s.replace(/^[-\s]+|[-\s]+$/g, "").trim())
+    .filter(Boolean);
+  // Evita transformar uma frase em "tag": descarta itens muito longos.
+  const looksLikeStack = parts.length >= 2 && parts.every((s) => s.length <= 22);
+  return looksLikeStack ? parts : [];
+}

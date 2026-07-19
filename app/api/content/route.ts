@@ -1,0 +1,130 @@
+import { NextRequest, NextResponse } from "next/server";
+import { SESSION_COOKIE, verifySession } from "@/lib/auth";
+import { getContent, saveContent } from "@/lib/store";
+import { Experience, PROJECT_GROUPS, Project } from "@/lib/content-types";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+async function requireAuth(req: NextRequest): Promise<boolean> {
+  return verifySession(req.cookies.get(SESSION_COOKIE)?.value);
+}
+
+function newId(prefix: string): string {
+  const rand =
+    typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID().slice(0, 8)
+      : Math.random().toString(36).slice(2, 10);
+  return `${prefix}-${rand}`;
+}
+
+// GET — conteúdo completo (usado pelas páginas públicas e pelo admin)
+export async function GET() {
+  const content = await getContent();
+  return NextResponse.json(content);
+}
+
+// POST — adiciona um projeto OU uma experiência.
+// body: { kind: "project" | "experience", data: {...} }
+export async function POST(req: NextRequest) {
+  if (!(await requireAuth(req))) {
+    return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
+  }
+
+  let payload: { kind?: string; data?: Record<string, unknown> };
+  try {
+    payload = await req.json();
+  } catch {
+    return NextResponse.json({ error: "JSON inválido" }, { status: 400 });
+  }
+
+  const content = await getContent();
+  const nowIso = new Date().toISOString();
+
+  if (payload.kind === "project") {
+    const d = payload.data ?? {};
+    if (!d.title) {
+      return NextResponse.json(
+        { error: "Título é obrigatório" },
+        { status: 400 },
+      );
+    }
+    const project: Project = {
+      id: newId("proj"),
+      year: String(d.year ?? new Date().getFullYear()),
+      title: String(d.title),
+      group: PROJECT_GROUPS.some((g) => g.id === d.group)
+        ? (d.group as Project["group"])
+        : "sistemas",
+      category: String(d.category ?? "Projeto"),
+      shortDesc: String(d.shortDesc ?? ""),
+      longDesc: String(d.longDesc ?? ""),
+      tags: Array.isArray(d.tags)
+        ? (d.tags as string[]).map((t) => String(t).trim()).filter(Boolean)
+        : [],
+      cover: (d.cover as Project["cover"]) ?? undefined,
+      gallery: Array.isArray(d.gallery) ? (d.gallery as Project["gallery"]) : [],
+      highlights: Array.isArray(d.highlights)
+        ? (d.highlights as Project["highlights"])
+        : [],
+      liveUrl: d.liveUrl ? String(d.liveUrl) : "",
+      repoUrl: d.repoUrl ? String(d.repoUrl) : "",
+      featured: Boolean(d.featured),
+      createdAt: nowIso,
+    };
+    content.projects.unshift(project);
+    await saveContent(content);
+    return NextResponse.json({ ok: true, item: project });
+  }
+
+  if (payload.kind === "experience") {
+    const d = payload.data ?? {};
+    if (!d.role || !d.company) {
+      return NextResponse.json(
+        { error: "Cargo e empresa são obrigatórios" },
+        { status: 400 },
+      );
+    }
+    const experience: Experience = {
+      id: newId("exp"),
+      role: String(d.role),
+      company: String(d.company),
+      period: String(d.period ?? ""),
+      description: String(d.description ?? ""),
+      media: Array.isArray(d.media) ? (d.media as Experience["media"]) : [],
+      createdAt: nowIso,
+    };
+    content.experiences.unshift(experience);
+    await saveContent(content);
+    return NextResponse.json({ ok: true, item: experience });
+  }
+
+  return NextResponse.json({ error: "Tipo inválido" }, { status: 400 });
+}
+
+// DELETE — remove item por id. body: { kind, id }
+export async function DELETE(req: NextRequest) {
+  if (!(await requireAuth(req))) {
+    return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
+  }
+  const { searchParams } = new URL(req.url);
+  const kind = searchParams.get("kind");
+  const id = searchParams.get("id");
+  if (!kind || !id) {
+    return NextResponse.json(
+      { error: "kind e id são obrigatórios" },
+      { status: 400 },
+    );
+  }
+
+  const content = await getContent();
+  if (kind === "project") {
+    content.projects = content.projects.filter((p) => p.id !== id);
+  } else if (kind === "experience") {
+    content.experiences = content.experiences.filter((e) => e.id !== id);
+  } else {
+    return NextResponse.json({ error: "Tipo inválido" }, { status: 400 });
+  }
+  await saveContent(content);
+  return NextResponse.json({ ok: true });
+}

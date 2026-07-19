@@ -1,0 +1,33 @@
+import "./globals.css";
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Misael Cruz — Analista de BI & Desenvolvedor",
+  description:
+    "Transformo dados, automações e IA em produtos modernos, escaláveis e orientados a impacto real no negócio.",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="pt-BR" className={inter.variable}>
+      <body className="bg-zinc-950 text-zinc-100 antialiased selection:bg-accent-500/30">
+        <Navbar />
+        <main className="min-h-screen">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Accent (indigo-cobalto). Troque aqui para reskin.                  */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-accent-400: #818cf8;
+  --color-accent-500: #6366f1;
+  --color-accent-600: #4f46e5;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+}
+
+/* ------------------------------------------------------------------ */
+/* Tema CLARO = padrão.                                               */
+/* Estratégia: o Tailwind v4 resolve `zinc-*` via variáveis CSS.      */
+/* Redefinindo a rampa aqui, os componentes (que usam zinc-*) viram   */
+/* para o modo claro sem precisar mudar nenhum className.             */
+/* A rampa clara mapeia zinc -> slate de forma invertida:            */
+/*   zinc-950 (base escura) -> quase branco; zinc-100 (texto claro)   */
+/*   -> slate escuro. Assim os "papéis" das cores são preservados.    */
+/* ------------------------------------------------------------------ */
+:root {
+  /* Sempre claro — decisão de identidade (tom profissional). */
+  color-scheme: light;
+
+  --background: #f8fafc;
+  --foreground: #0f172a;
+
+  --sheen-from: #0f172a;
+  --sheen-to: #475569;
+  --glass-bg: color-mix(in oklab, #ffffff 72%, transparent);
+  --grid-line: rgba(15, 23, 42, 0.05);
+  --glow-strength: 12%;
+
+  --color-zinc-50: #020617;
+  --color-zinc-100: #0f172a;
+  --color-zinc-200: #1e293b;
+  --color-zinc-300: #334155;
+  --color-zinc-400: #475569;
+  --color-zinc-500: #64748b;
+  --color-zinc-600: #94a3b8;
+  --color-zinc-700: #cbd5e1;
+  --color-zinc-800: #e2e8f0;
+  --color-zinc-900: #ffffff;
+  --color-zinc-950: #f8fafc;
+
+  /* accent-400 mais escuro para legibilidade sobre fundo claro */
+  --color-accent-400: #4f46e5;
+}
+
+/* Tema escuro automático removido de propósito: o site é sempre claro,
+   independente da preferência de sistema do visitante. */
+
+* {
+  border-color: var(--color-zinc-800);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilitários de atmosfera (theme-aware via variáveis)               */
+/* ------------------------------------------------------------------ */
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+}
+
+.grid-fade {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+.accent-glow {
+  background: radial-gradient(
+    600px circle at 50% -10%,
+    color-mix(in oklab, var(--color-accent-500) var(--glow-strength), transparent),
+    transparent 70%
+  );
+}
+
+.text-sheen {
+  background: linear-gradient(180deg, var(--sheen-from) 0%, var(--sheen-to) 130%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Card base: borda acende no hover; elevação é aplicada por componente
+   (para não conflitar com o transform inline do Framer Motion). */
+.card {
+  position: relative;
+  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+.card:hover {
+  border-color: color-mix(in oklab, var(--color-accent-500) 45%, transparent);
+  background-color: color-mix(in oklab, var(--color-zinc-900) 60%, transparent);
+}
+
+/* Scrollbar discreta e theme-aware */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-zinc-800);
+  border-radius: 999px;
+  border: 2px solid var(--background);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-zinc-700);
+}
