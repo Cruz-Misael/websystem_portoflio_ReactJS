@@ -18,6 +18,42 @@ function newId(prefix: string): string {
   return `${prefix}-${rand}`;
 }
 
+// Campos editáveis de um projeto (compartilhado entre criar e atualizar).
+function projectFields(d: Record<string, unknown>) {
+  return {
+    year: String(d.year ?? new Date().getFullYear()),
+    title: String(d.title),
+    group: PROJECT_GROUPS.some((g) => g.id === d.group)
+      ? (d.group as Project["group"])
+      : "sistemas",
+    category: String(d.category ?? "Projeto"),
+    shortDesc: String(d.shortDesc ?? ""),
+    longDesc: String(d.longDesc ?? ""),
+    tags: Array.isArray(d.tags)
+      ? (d.tags as string[]).map((t) => String(t).trim()).filter(Boolean)
+      : [],
+    cover: (d.cover as Project["cover"]) ?? undefined,
+    gallery: Array.isArray(d.gallery) ? (d.gallery as Project["gallery"]) : [],
+    highlights: Array.isArray(d.highlights)
+      ? (d.highlights as Project["highlights"])
+      : [],
+    liveUrl: d.liveUrl ? String(d.liveUrl) : "",
+    repoUrl: d.repoUrl ? String(d.repoUrl) : "",
+    featured: Boolean(d.featured),
+  } satisfies Omit<Project, "id" | "createdAt">;
+}
+
+// Campos editáveis de uma experiência.
+function experienceFields(d: Record<string, unknown>) {
+  return {
+    role: String(d.role),
+    company: String(d.company),
+    period: String(d.period ?? ""),
+    description: String(d.description ?? ""),
+    media: Array.isArray(d.media) ? (d.media as Experience["media"]) : [],
+  } satisfies Omit<Experience, "id" | "createdAt">;
+}
+
 // GET — conteúdo completo (usado pelas páginas públicas e pelo admin)
 export async function GET() {
   const content = await getContent();
@@ -51,25 +87,7 @@ export async function POST(req: NextRequest) {
     }
     const project: Project = {
       id: newId("proj"),
-      year: String(d.year ?? new Date().getFullYear()),
-      title: String(d.title),
-      group: PROJECT_GROUPS.some((g) => g.id === d.group)
-        ? (d.group as Project["group"])
-        : "sistemas",
-      category: String(d.category ?? "Projeto"),
-      shortDesc: String(d.shortDesc ?? ""),
-      longDesc: String(d.longDesc ?? ""),
-      tags: Array.isArray(d.tags)
-        ? (d.tags as string[]).map((t) => String(t).trim()).filter(Boolean)
-        : [],
-      cover: (d.cover as Project["cover"]) ?? undefined,
-      gallery: Array.isArray(d.gallery) ? (d.gallery as Project["gallery"]) : [],
-      highlights: Array.isArray(d.highlights)
-        ? (d.highlights as Project["highlights"])
-        : [],
-      liveUrl: d.liveUrl ? String(d.liveUrl) : "",
-      repoUrl: d.repoUrl ? String(d.repoUrl) : "",
-      featured: Boolean(d.featured),
+      ...projectFields(d),
       createdAt: nowIso,
     };
     content.projects.unshift(project);
@@ -87,16 +105,82 @@ export async function POST(req: NextRequest) {
     }
     const experience: Experience = {
       id: newId("exp"),
-      role: String(d.role),
-      company: String(d.company),
-      period: String(d.period ?? ""),
-      description: String(d.description ?? ""),
-      media: Array.isArray(d.media) ? (d.media as Experience["media"]) : [],
+      ...experienceFields(d),
       createdAt: nowIso,
     };
     content.experiences.unshift(experience);
     await saveContent(content);
     return NextResponse.json({ ok: true, item: experience });
+  }
+
+  return NextResponse.json({ error: "Tipo inválido" }, { status: 400 });
+}
+
+// PUT — atualiza um projeto OU uma experiência existente.
+// body: { kind: "project" | "experience", id: string, data: {...} }
+export async function PUT(req: NextRequest) {
+  if (!(await requireAuth(req))) {
+    return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
+  }
+
+  let payload: { kind?: string; id?: string; data?: Record<string, unknown> };
+  try {
+    payload = await req.json();
+  } catch {
+    return NextResponse.json({ error: "JSON inválido" }, { status: 400 });
+  }
+
+  const { kind, id, data: d = {} } = payload;
+  if (!id) {
+    return NextResponse.json({ error: "id é obrigatório" }, { status: 400 });
+  }
+
+  const content = await getContent();
+
+  if (kind === "project") {
+    if (!d.title) {
+      return NextResponse.json(
+        { error: "Título é obrigatório" },
+        { status: 400 },
+      );
+    }
+    const i = content.projects.findIndex((p) => p.id === id);
+    if (i < 0) {
+      return NextResponse.json(
+        { error: "Projeto não encontrado" },
+        { status: 404 },
+      );
+    }
+    const updated: Project = {
+      ...content.projects[i],
+      ...projectFields(d),
+    };
+    content.projects[i] = updated;
+    await saveContent(content);
+    return NextResponse.json({ ok: true, item: updated });
+  }
+
+  if (kind === "experience") {
+    if (!d.role || !d.company) {
+      return NextResponse.json(
+        { error: "Cargo e empresa são obrigatórios" },
+        { status: 400 },
+      );
+    }
+    const i = content.experiences.findIndex((e) => e.id === id);
+    if (i < 0) {
+      return NextResponse.json(
+        { error: "Experiência não encontrada" },
+        { status: 404 },
+      );
+    }
+    const updated: Experience = {
+      ...content.experiences[i],
+      ...experienceFields(d),
+    };
+    content.experiences[i] = updated;
+    await saveContent(content);
+    return NextResponse.json({ ok: true, item: updated });
   }
 
   return NextResponse.json({ error: "Tipo inválido" }, { status: 400 });

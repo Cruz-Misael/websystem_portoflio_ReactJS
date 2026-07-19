@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import {
@@ -8,16 +8,19 @@ import {
   FolderKanban,
   LogOut,
   Plus,
+  Pencil,
   Trash2,
   LoaderCircle,
   Star,
   ExternalLink,
+  X,
 } from "lucide-react";
 import {
   PROJECT_GROUPS,
   type Content,
   type Highlight,
   type MediaItem,
+  type Project,
 } from "@/lib/content-types";
 import MediaUploader from "./MediaUploader";
 
@@ -321,13 +324,48 @@ function ProjectSection({
   const [highlights, setHighlights] = useState<Highlight[]>([
     { label: "", value: "" },
   ]);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
 
   function setHighlight(i: number, patch: Partial<Highlight>) {
     setHighlights((hs) =>
       hs.map((h, idx) => (idx === i ? { ...h, ...patch } : h)),
     );
+  }
+
+  function resetForm() {
+    setForm(emptyProject);
+    setCover([]);
+    setGallery([]);
+    setHighlights([{ label: "", value: "" }]);
+    setEditingId(null);
+    setError("");
+  }
+
+  // Carrega um projeto existente no formulário para edição.
+  function startEdit(p: Project) {
+    setForm({
+      title: p.title,
+      year: p.year,
+      group: p.group ?? "sistemas",
+      category: p.category,
+      shortDesc: p.shortDesc,
+      longDesc: p.longDesc,
+      tags: (p.tags ?? []).join(", "),
+      liveUrl: p.liveUrl ?? "",
+      repoUrl: p.repoUrl ?? "",
+      featured: p.featured,
+    });
+    setCover(p.cover ? [p.cover] : []);
+    setGallery(p.gallery ?? []);
+    setHighlights(
+      p.highlights.length ? p.highlights : [{ label: "", value: "" }],
+    );
+    setEditingId(p.id);
+    setError("");
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   async function submit(e: React.FormEvent) {
@@ -337,10 +375,11 @@ function ProjectSection({
     try {
       const cleanHighlights = highlights.filter((h) => h.label && h.value);
       const res = await fetch("/api/content", {
-        method: "POST",
+        method: editingId ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           kind: "project",
+          ...(editingId ? { id: editingId } : {}),
           data: {
             ...form,
             tags: form.tags
@@ -357,10 +396,7 @@ function ProjectSection({
         const d = await res.json().catch(() => ({}));
         throw new Error(d.error || "Falha ao salvar");
       }
-      setForm(emptyProject);
-      setCover([]);
-      setGallery([]);
-      setHighlights([{ label: "", value: "" }]);
+      resetForm();
       await onSaved();
     } catch (err) {
       setError((err as Error).message);
@@ -372,14 +408,31 @@ function ProjectSection({
   return (
     <div className="grid gap-10 md:grid-cols-2">
       <motion.form
+        ref={formRef}
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         onSubmit={submit}
         className="space-y-4 rounded-3xl border border-zinc-800 bg-zinc-900/40 p-6"
       >
-        <h2 className="flex items-center gap-2 text-lg font-semibold">
-          <Plus size={18} className="text-accent-400" /> Novo projeto
-        </h2>
+        <div className="flex items-center justify-between">
+          <h2 className="flex items-center gap-2 text-lg font-semibold">
+            {editingId ? (
+              <Pencil size={18} className="text-accent-400" />
+            ) : (
+              <Plus size={18} className="text-accent-400" />
+            )}
+            {editingId ? "Editar projeto" : "Novo projeto"}
+          </h2>
+          {editingId && (
+            <button
+              type="button"
+              onClick={resetForm}
+              className="flex items-center gap-1 rounded-lg px-2 py-1 text-sm text-zinc-400 hover:text-zinc-200 transition"
+            >
+              <X size={14} /> Cancelar
+            </button>
+          )}
+        </div>
 
         <Field label="Título">
           <input
@@ -525,7 +578,10 @@ function ProjectSection({
 
         {error && <p className="text-sm text-red-400">{error}</p>}
 
-        <SubmitButton saving={saving} label="Adicionar projeto" />
+        <SubmitButton
+          saving={saving}
+          label={editingId ? "Salvar alterações" : "Adicionar projeto"}
+        />
       </motion.form>
 
       <div className="space-y-4">
@@ -538,7 +594,11 @@ function ProjectSection({
         {content.projects.map((p) => (
           <div
             key={p.id}
-            className="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-5"
+            className={`rounded-2xl border p-5 transition-colors ${
+              editingId === p.id
+                ? "border-accent-500 bg-accent-500/5"
+                : "border-zinc-800 bg-zinc-900/30"
+            }`}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -552,7 +612,10 @@ function ProjectSection({
                   {p.category} · {p.year}
                 </p>
               </div>
-              <DeleteButton onClick={() => onDelete(p.id)} />
+              <div className="flex items-center gap-1">
+                <EditButton onClick={() => startEdit(p)} />
+                <DeleteButton onClick={() => onDelete(p.id)} />
+              </div>
             </div>
             {p.shortDesc && (
               <p className="mt-2 text-sm text-zinc-400">{p.shortDesc}</p>
@@ -609,6 +672,18 @@ function SubmitButton({ saving, label }: { saving: boolean; label: string }) {
     >
       {saving ? <LoaderCircle size={16} className="animate-spin" /> : <Plus size={16} />}
       {label}
+    </button>
+  );
+}
+
+function EditButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      className="rounded-lg p-2 text-zinc-500 hover:bg-accent-500/10 hover:text-accent-400 transition"
+      title="Editar"
+    >
+      <Pencil size={16} />
     </button>
   );
 }
