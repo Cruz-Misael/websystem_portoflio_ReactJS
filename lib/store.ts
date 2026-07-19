@@ -66,7 +66,14 @@ async function seedContent(): Promise<Content> {
   } catch {
     seed = EMPTY_CONTENT;
   }
-  await saveContent(seed);
+  // Tenta persistir o seed, mas NÃO derruba a página se o storage for
+  // somente-leitura (ex.: filesystem da Vercel sem Blob configurado).
+  // Nesse caso o conteúdo é servido a partir da memória.
+  try {
+    await saveContent(seed);
+  } catch {
+    // Sem persistência disponível: seguimos com o seed em memória.
+  }
   return seed;
 }
 
