@@ -33,6 +33,7 @@ function projectFields(d: Record<string, unknown>) {
       ? (d.tags as string[]).map((t) => String(t).trim()).filter(Boolean)
       : [],
     cover: (d.cover as Project["cover"]) ?? undefined,
+    videoUrl: d.videoUrl ? String(d.videoUrl) : "",
     gallery: Array.isArray(d.gallery) ? (d.gallery as Project["gallery"]) : [],
     highlights: Array.isArray(d.highlights)
       ? (d.highlights as Project["highlights"])

@@ -2,9 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/auth";
 import { uploadMedia } from "@/lib/store";
 
-// Upload local (desenvolvimento): recebe multipart e grava em public/uploads.
-// Em produção (Vercel) o upload é feito direto do navegador para o Blob
-// (ver /api/blob/upload) para não esbarrar no limite de corpo das funções.
+// Upload de mídia via servidor. Grava no Vercel Blob (auth OIDC via
+// BLOB_STORE_ID) em produção, ou em public/uploads no desenvolvimento.
+// Limite de ~4,5 MB por arquivo (corpo das funções da Vercel) — vídeos
+// devem ser referenciados por link (YouTube/Vimeo), não enviados como arquivo.
 export const runtime = "nodejs";
 
 export async function POST(req: NextRequest) {

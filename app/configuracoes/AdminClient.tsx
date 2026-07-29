@@ -302,6 +302,7 @@ const emptyProject = {
   shortDesc: "",
   longDesc: "",
   tags: "",
+  videoUrl: "",
   liveUrl: "",
   repoUrl: "",
   featured: true,
@@ -354,6 +355,7 @@ function ProjectSection({
       shortDesc: p.shortDesc,
       longDesc: p.longDesc,
       tags: (p.tags ?? []).join(", "),
+      videoUrl: p.videoUrl ?? "",
       liveUrl: p.liveUrl ?? "",
       repoUrl: p.repoUrl ?? "",
       featured: p.featured,
@@ -548,13 +550,29 @@ function ProjectSection({
           </div>
         </Field>
 
-        <Field label="Mídia de capa (vídeo ou imagem principal)">
+        <Field label="Link do vídeo (YouTube/Vimeo)">
+          <input
+            value={form.videoUrl}
+            onChange={(e) => setForm({ ...form, videoUrl: e.target.value })}
+            className={inputCls}
+            placeholder="https://youtube.com/watch?v=…"
+          />
+          <p className="mt-1.5 text-xs text-zinc-500">
+            Recomendado para vídeos. Cole o link do YouTube/Vimeo — vira a capa
+            do projeto e toca no player. Tem prioridade sobre a imagem abaixo.
+          </p>
+        </Field>
+
+        <Field label="Imagem de capa (opcional, se não usar vídeo)">
           <MediaUploader
             useBlob={useBlob}
             value={cover}
             onChange={setCover}
-            label="Enviar capa"
+            label="Enviar imagem"
           />
+          <p className="mt-1.5 text-xs text-zinc-500">
+            Máx. ~4,5 MB. Para vídeo, use o campo de link acima.
+          </p>
         </Field>
         <Field label="Galeria (fotos/vídeos extras)">
           <MediaUploader

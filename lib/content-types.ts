@@ -40,6 +40,8 @@ export type Project = {
   tags?: string[];
   // mídia principal exibida no card (vídeo ou imagem)
   cover?: MediaItem;
+  // link de vídeo (YouTube/Vimeo) usado como capa/preview — tem prioridade sobre cover
+  videoUrl?: string;
   // mídia extra exibida ao abrir os detalhes
   gallery: MediaItem[];
   highlights: Highlight[];
@@ -92,6 +94,44 @@ export function projectGroup(p: Project): ProjectGroupId {
 
 export function groupLabel(id: ProjectGroupId): string {
   return PROJECT_GROUPS.find((g) => g.id === id)?.label ?? id;
+}
+
+/** ID do vídeo do YouTube a partir de várias formas de URL. */
+function youtubeId(url: string): string | null {
+  const m = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{6,})/,
+  );
+  return m ? m[1] : null;
+}
+
+/** ID do vídeo do Vimeo. */
+function vimeoId(url: string): string | null {
+  const m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  return m ? m[1] : null;
+}
+
+/**
+ * Converte um link de YouTube/Vimeo em URL embutível (iframe/player).
+ * Retorna null se a URL não for reconhecida.
+ */
+export function toEmbedUrl(url?: string): string | null {
+  if (!url) return null;
+  const u = url.trim();
+  const yt = youtubeId(u);
+  if (yt) return `https://www.youtube.com/embed/${yt}`;
+  const vm = vimeoId(u);
+  if (vm) return `https://player.vimeo.com/video/${vm}`;
+  return null;
+}
+
+/**
+ * Miniatura estática do vídeo (para usar como capa leve e clicável).
+ * Só o YouTube tem thumbnail derivável por URL; caso contrário retorna null.
+ */
+export function toVideoThumb(url?: string): string | null {
+  if (!url) return null;
+  const yt = youtubeId(url.trim());
+  return yt ? `https://img.youtube.com/vi/${yt}/hqdefault.jpg` : null;
 }
 
 export function projectTags(p: Project): string[] {

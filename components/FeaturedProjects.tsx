@@ -2,8 +2,13 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { projectTags, type Project } from "@/lib/content-types";
+import { ArrowUpRight, ArrowRight, Play } from "lucide-react";
+import {
+  projectTags,
+  toEmbedUrl,
+  toVideoThumb,
+  type Project,
+} from "@/lib/content-types";
 
 export default function FeaturedProjects({
   projects,
@@ -147,6 +152,31 @@ function ProjectCard({
 }
 
 export function ProjectMedia({ project }: { project: Project }) {
+  // Prioridade: link de vídeo (YouTube/Vimeo) exibido como capa clicável.
+  const embed = toEmbedUrl(project.videoUrl);
+  if (embed) {
+    const thumb = toVideoThumb(project.videoUrl);
+    return (
+      <div className="relative h-full w-full">
+        {thumb ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={thumb}
+            alt={project.title}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <div className="h-full w-full bg-gradient-to-br from-zinc-900 to-zinc-950" />
+        )}
+        <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition-transform duration-300 group-hover:scale-110">
+            <Play size={22} fill="currentColor" className="ml-0.5" />
+          </span>
+        </span>
+      </div>
+    );
+  }
+
   const cover = project.cover;
   if (cover?.type === "video") {
     return (

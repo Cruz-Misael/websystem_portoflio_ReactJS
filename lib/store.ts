@@ -10,7 +10,10 @@ import { Content, EMPTY_CONTENT, MediaItem } from "./content-types";
  * O mesmo código roda nos dois lugares.
  */
 
-const USE_BLOB = !!process.env.BLOB_READ_WRITE_TOKEN;
+// Blob habilitado quando há token clássico OU o modelo novo por OIDC
+// (a Vercel injeta BLOB_STORE_ID + VERCEL_OIDC_TOKEN ao conectar o store).
+const USE_BLOB =
+  !!process.env.BLOB_READ_WRITE_TOKEN || !!process.env.BLOB_STORE_ID;
 const CONTENT_BLOB_KEY = "content.json";
 
 // --- Caminhos locais (dev) ---

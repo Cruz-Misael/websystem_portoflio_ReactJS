@@ -7,6 +7,7 @@ import {
   PROJECT_GROUPS,
   projectGroup,
   projectTags,
+  toEmbedUrl,
   type Project,
   type ProjectGroupId,
 } from "@/lib/content-types";
@@ -201,6 +202,18 @@ export default function ProjectsView({ projects }: { projects: Project[] }) {
                     className="overflow-hidden border-t border-zinc-800"
                   >
                     <div className="space-y-8 p-7 md:p-10">
+                      {toEmbedUrl(project.videoUrl) && (
+                        <div className="aspect-video overflow-hidden rounded-xl border border-zinc-800">
+                          <iframe
+                            src={toEmbedUrl(project.videoUrl)!}
+                            title={project.title}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                            className="h-full w-full"
+                          />
+                        </div>
+                      )}
+
                       <p className="whitespace-pre-line leading-relaxed text-zinc-300">
                         {project.longDesc}
                       </p>
