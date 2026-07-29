@@ -9,7 +9,6 @@
       "shortDesc": "Vite • React • Spring Boot • MariaDB • Docker • n8n • Gemini • Power BI",
       "tags": ["Vite", "React", "Spring Boot", "MariaDB", "Docker", "n8n", "Gemini", "Power BI"],
       "longDesc": "Plataforma criada para lidar com o alto volume de demandas do time de desenvolvimento, que dificultava a definição de prazos confiáveis e reduzia a visibilidade para clientes e áreas internas.\n\nA solução usa IA treinada com o histórico de demandas concluídas — considerando complexidade, tamanho do projeto, tempos médios de execução e backlog ativo — para estimar prazos de forma automática e mais precisa.\n\nA plataforma também consolida tudo em um dashboard de gestão, com visão clara de status, prioridades, capacidade do time e previsões de entrega.\n\nResultados:\n• Maior previsibilidade e transparência nos prazos\n• Redução de conflitos e retrabalho na gestão de demandas\n• Otimização do planejamento do time de desenvolvimento\n• Economia estimada de R$ 81.991,15",
-      "cover": { "type": "video", "url": "/videos/devtasks_ia.mp4" },
       "gallery": [],
       "highlights": [
         { "label": "Tempo poupado", "value": "-5%" },
@@ -29,7 +28,6 @@
       "shortDesc": "n8n • MariaDB • APIs RESTful",
       "tags": ["n8n", "MariaDB", "APIs RESTful", "Rate Limiting"],
       "longDesc": "Projeto criado para automatizar a geração de relatórios de indicadores de suporte técnico da Sebratel, antes feita manualmente, de forma lenta e sujeita a erros pelo grande volume de dados vindos de plataformas de mensageria.\n\nA solução foi implementada em n8n, com consumo estruturado de APIs RESTful, paginação controlada, tratamento de rate limit, timeout e execução agendada em intervalos de 60 minutos — garantindo estabilidade e evitando sobrecarga nos servidores de origem.\n\nResultados:\n• Economia de aproximadamente 240 horas operacionais\n• Redução de 10% nos cancelamentos de clientes\n• Maior confiabilidade e agilidade na análise dos dados\n• Economia total de R$ 442.096,41",
-      "cover": { "type": "video", "url": "/videos/hubbi_ia.mp4" },
       "gallery": [],
       "highlights": [
         { "label": "Horas poupadas", "value": "240" },
@@ -50,7 +48,6 @@
       "shortDesc": "Power BI • Databricks • DAX • SQL — rollout global em múltiplas plantas",
       "tags": ["Power BI", "Databricks", "DAX", "SQL", "OEE"],
       "longDesc": "Em parceria com um colega da Índia, desenvolvi um dashboard em Power BI focado em Overall Equipment Efficiency (OEE), dando visão clara de eficiência operacional para tomada de decisão orientada a dados.\n\n• Power BI + Databricks\n• DAX, M e procedures SQL\n• Rollout global em plantas de 5 países",
-      "cover": { "type": "video", "url": "/videos/dashboard_oee_video.mp4" },
       "gallery": [],
       "highlights": [
         { "label": "Economia", "value": "+100k" },
