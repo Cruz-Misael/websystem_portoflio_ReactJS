@@ -14,6 +14,7 @@ import {
   Star,
   ExternalLink,
   X,
+  CheckCircle2,
 } from "lucide-react";
 import {
   PROJECT_GROUPS,
@@ -166,11 +167,13 @@ function ExperienceSection({
   const [media, setMedia] = useState<MediaItem[]>([]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
     setError("");
+    setSuccess("");
     try {
       const res = await fetch("/api/content", {
         method: "POST",
@@ -184,6 +187,7 @@ function ExperienceSection({
       setForm(emptyExperience);
       setMedia([]);
       await onSaved();
+      setSuccess("Experiência adicionada com sucesso!");
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -203,7 +207,7 @@ function ExperienceSection({
           <Plus size={18} className="text-accent-400" /> Nova experiência
         </h2>
 
-        <Field label="Cargo">
+        <Field label="Cargo *">
           <input
             required
             value={form.role}
@@ -212,7 +216,7 @@ function ExperienceSection({
             placeholder="Ex: Analista de BI"
           />
         </Field>
-        <Field label="Empresa">
+        <Field label="Empresa *">
           <input
             required
             value={form.company}
@@ -247,6 +251,11 @@ function ExperienceSection({
         </Field>
 
         {error && <p className="text-sm text-red-400">{error}</p>}
+        {success && (
+          <p className="flex items-center gap-1.5 text-sm text-emerald-500">
+            <CheckCircle2 size={15} /> {success}
+          </p>
+        )}
 
         <SubmitButton saving={saving} label="Adicionar experiência" />
       </motion.form>
@@ -328,6 +337,7 @@ function ProjectSection({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
 
   function setHighlight(i: number, patch: Partial<Highlight>) {
@@ -367,13 +377,16 @@ function ProjectSection({
     );
     setEditingId(p.id);
     setError("");
+    setSuccess("");
     formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    const wasEditing = !!editingId;
     setSaving(true);
     setError("");
+    setSuccess("");
     try {
       const cleanHighlights = highlights.filter((h) => h.label && h.value);
       const res = await fetch("/api/content", {
@@ -400,6 +413,11 @@ function ProjectSection({
       }
       resetForm();
       await onSaved();
+      setSuccess(
+        wasEditing
+          ? "Alterações salvas com sucesso!"
+          : "Projeto adicionado com sucesso!",
+      );
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -436,7 +454,12 @@ function ProjectSection({
           )}
         </div>
 
-        <Field label="Título">
+        <p className="text-xs text-zinc-500">
+          Só o <span className="text-zinc-300">Título</span> é obrigatório (marcado
+          com <span className="text-accent-400">*</span>). O resto é opcional.
+        </p>
+
+        <Field label="Título *">
           <input
             required
             value={form.title}
@@ -595,6 +618,11 @@ function ProjectSection({
         </label>
 
         {error && <p className="text-sm text-red-400">{error}</p>}
+        {success && (
+          <p className="flex items-center gap-1.5 text-sm text-emerald-500">
+            <CheckCircle2 size={15} /> {success}
+          </p>
+        )}
 
         <SubmitButton
           saving={saving}
