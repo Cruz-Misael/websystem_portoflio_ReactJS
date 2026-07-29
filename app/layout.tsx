@@ -23,6 +23,16 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR" className={inter.variable}>
+      <head>
+        {/* Aplica o tema salvo antes da pintura, evitando flash de tema errado.
+            Padrão: claro (só ativa escuro se o visitante escolheu). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}",
+          }}
+        />
+      </head>
       <body className="bg-zinc-950 text-zinc-100 antialiased selection:bg-accent-500/30">
         <Navbar />
         <main className="min-h-screen">{children}</main>

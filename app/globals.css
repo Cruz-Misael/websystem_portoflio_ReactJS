@@ -23,7 +23,7 @@
 /*   -> slate escuro. Assim os "papéis" das cores são preservados.    */
 /* ------------------------------------------------------------------ */
 :root {
-  /* Sempre claro — decisão de identidade (tom profissional). */
+  /* Claro é o padrão; o modo escuro é opt-in via [data-theme="dark"]. */
   color-scheme: light;
 
   --background: #f8fafc;
@@ -51,8 +51,36 @@
   --color-accent-400: #4f46e5;
 }
 
-/* Tema escuro automático removido de propósito: o site é sempre claro,
-   independente da preferência de sistema do visitante. */
+/* ------------------------------------------------------------------ */
+/* Tema ESCURO — acionado pelo botão (data-theme="dark" no <html>),     */
+/* NÃO pela preferência do sistema. Restaura a rampa zinc real.         */
+/* ------------------------------------------------------------------ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #09090b;
+  --foreground: #fafafa;
+
+  --sheen-from: #fafafa;
+  --sheen-to: #a1a1aa;
+  --glass-bg: color-mix(in oklab, #18181b 55%, transparent);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --glow-strength: 22%;
+
+  --color-zinc-50: #fafafa;
+  --color-zinc-100: #f4f4f5;
+  --color-zinc-200: #e4e4e7;
+  --color-zinc-300: #d4d4d8;
+  --color-zinc-400: #a1a1aa;
+  --color-zinc-500: #71717a;
+  --color-zinc-600: #52525b;
+  --color-zinc-700: #3f3f46;
+  --color-zinc-800: #27272a;
+  --color-zinc-900: #18181b;
+  --color-zinc-950: #09090b;
+
+  --color-accent-400: #818cf8;
+}
 
 * {
   border-color: var(--color-zinc-800);
