@@ -22,6 +22,14 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const media = await uploadMedia(file);
-  return NextResponse.json(media);
+  try {
+    const media = await uploadMedia(file);
+    return NextResponse.json(media);
+  } catch (e) {
+    // Superfície do erro real (ex.: credenciais do Blob) para diagnóstico.
+    return NextResponse.json(
+      { error: (e as Error)?.message || "Falha ao gravar no storage" },
+      { status: 500 },
+    );
+  }
 }
