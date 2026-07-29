@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/auth";
 import { getContent, saveContent } from "@/lib/store";
-import { Experience, PROJECT_GROUPS, Project } from "@/lib/content-types";
+import { Content, Experience, PROJECT_GROUPS, Project } from "@/lib/content-types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -55,6 +55,20 @@ function experienceFields(d: Record<string, unknown>) {
   } satisfies Omit<Experience, "id" | "createdAt">;
 }
 
+// Salva o conteúdo; em caso de falha (ex.: credenciais do Blob), devolve
+// a resposta 500 já com a mensagem real. Retorna null se salvou com sucesso.
+async function persist(content: Content): Promise<NextResponse | null> {
+  try {
+    await saveContent(content);
+    return null;
+  } catch (e) {
+    return NextResponse.json(
+      { error: (e as Error)?.message || "Falha ao salvar no storage" },
+      { status: 500 },
+    );
+  }
+}
+
 // GET — conteúdo completo (usado pelas páginas públicas e pelo admin)
 export async function GET() {
   const content = await getContent();
@@ -92,7 +106,8 @@ export async function POST(req: NextRequest) {
       createdAt: nowIso,
     };
     content.projects.unshift(project);
-    await saveContent(content);
+    const err = await persist(content);
+    if (err) return err;
     return NextResponse.json({ ok: true, item: project });
   }
 
@@ -110,7 +125,8 @@ export async function POST(req: NextRequest) {
       createdAt: nowIso,
     };
     content.experiences.unshift(experience);
-    await saveContent(content);
+    const err = await persist(content);
+    if (err) return err;
     return NextResponse.json({ ok: true, item: experience });
   }
 
@@ -157,7 +173,8 @@ export async function PUT(req: NextRequest) {
       ...projectFields(d),
     };
     content.projects[i] = updated;
-    await saveContent(content);
+    const err = await persist(content);
+    if (err) return err;
     return NextResponse.json({ ok: true, item: updated });
   }
 
@@ -180,7 +197,8 @@ export async function PUT(req: NextRequest) {
       ...experienceFields(d),
     };
     content.experiences[i] = updated;
-    await saveContent(content);
+    const err = await persist(content);
+    if (err) return err;
     return NextResponse.json({ ok: true, item: updated });
   }
 
@@ -210,6 +228,7 @@ export async function DELETE(req: NextRequest) {
   } else {
     return NextResponse.json({ error: "Tipo inválido" }, { status: 400 });
   }
-  await saveContent(content);
+  const err = await persist(content);
+  if (err) return err;
   return NextResponse.json({ ok: true });
 }
