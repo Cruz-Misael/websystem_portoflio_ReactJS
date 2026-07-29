@@ -93,6 +93,10 @@ export async function saveContent(content: Content): Promise<void> {
       addRandomSuffix: false,
       allowOverwrite: true,
       contentType: "application/json",
+      // content.json é MUTÁVEL: sem isso o CDN do Blob serviria a 1ª versão
+      // (o seed) por ~1 ano, ignorando edições/novos projetos. max-age=0 faz
+      // o CDN revalidar sempre, então as gravações aparecem no ato.
+      cacheControlMaxAge: 0,
     });
     return;
   }
