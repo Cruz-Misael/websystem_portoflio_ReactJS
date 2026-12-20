@@ -1,10 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Briefcase } from "lucide-react";
+import PhotoGallery from "@/components/PhotoGallery";
 import type { Experience } from "@/lib/content-types";
+import { PHOTO_GROUPS, PORTRAIT } from "@/lib/photos";
 
 const skillGroups = [
+  {
+    title: "Liderança & Gestão",
+    skills: ["Priorização por ganho", "KPIs e metas do time", "Trilhas de carreira e PDI", "Roadmap e programas"],
+  },
   {
     title: "Dados & BI",
     skills: ["Power BI", "Databricks", "DAX", "SQL", "OEE"],
@@ -41,27 +48,40 @@ export default function AboutView({
         >
           <p className="mb-3 text-sm font-medium text-accent-400">Sobre mim</p>
           <h1 className="text-4xl font-semibold leading-tight tracking-tight text-sheen md:text-5xl">
-            Dados, engenharia e produto — no mesmo lugar
+            Lidero um time que constrói o que a empresa usa todo dia
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-zinc-300">
-            Sou analista de dados e desenvolvedor com foco em transformar
-            problemas complexos em soluções claras, escaláveis e orientadas a
-            resultado.
+            Sou Tech Lead de dados, automação e IA na Sebratel. Lidero o time de
+            Desenvolvimento e Inteligência: sistemas, automação de processos e
+            inteligência de dados.
           </p>
           <p className="mt-4 leading-relaxed text-zinc-400">
-            Minha trajetória passa por Business Intelligence, automação,
-            desenvolvimento de sistemas e projetos com times multidisciplinares
-            e internacionais.
+            Meu trabalho tem três partes: decidir o que vale construir pelo
+            ganho, montar a base em que o time constrói rápido e com segurança,
+            e medir se a entrega mudou alguma coisa. Comecei em BI e Indústria
+            4.0 na John Deere, com times de vários países, e sigo programando
+            no dia a dia.
           </p>
         </motion.div>
 
-        {/* Painel de competências */}
+        {/* Retrato + painel de competências */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease, delay: 0.15 }}
-          className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-7 backdrop-blur md:p-8"
+          className="space-y-6"
         >
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
+            <Image
+              src={PORTRAIT.src}
+              alt={PORTRAIT.alt}
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 520px"
+              className="object-cover object-[50%_30%]"
+            />
+          </div>
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-7 backdrop-blur md:p-8">
           <h2 className="mb-6 text-sm font-medium uppercase tracking-wider text-zinc-500">
             Competências técnicas
           </h2>
@@ -83,6 +103,7 @@ export default function AboutView({
                 </div>
               </div>
             ))}
+          </div>
           </div>
         </motion.div>
       </div>
@@ -146,6 +167,22 @@ export default function AboutView({
           </div>
         )}
       </motion.div>
+
+      {/* Fotos */}
+      <div id="fotos" className="mt-28 max-w-4xl scroll-mt-28">
+        <h2 className="text-3xl font-semibold tracking-tight text-sheen md:text-4xl">
+          Fotos
+        </h2>
+        <div className="mt-10 space-y-14">
+          {PHOTO_GROUPS.map((g) => (
+            <section key={g.id}>
+              <h3 className="text-lg font-semibold tracking-tight text-zinc-100">{g.title}</h3>
+              <p className="mb-5 mt-1 text-sm text-zinc-500">{g.intro}</p>
+              <PhotoGallery photos={g.photos} />
+            </section>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

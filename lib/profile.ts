@@ -3,10 +3,10 @@
 export const PROFILE = {
   name: "Misael Cruz",
   firstName: "Misael",
-  role: "Analista de BI & Desenvolvedor",
-  // Foto do topo da home: salve em public/me.jpg (quadrada, 600x600 ou mais)
-  // e troque para "/me.jpg". Vazio = avatar com as iniciais.
-  photo: "",
+  role: "Tech Lead de Dados, Automação e IA",
+  // Foto redonda do topo da home (quadrada). Vazio = avatar com as iniciais.
+  // As demais fotos ficam em lib/photos.ts.
+  photo: "/fotos/perfil/avatar.webp",
   email: "misael.cruz@sebratel.com.br",
   links: {
     github: "https://github.com/Cruz-Misael",

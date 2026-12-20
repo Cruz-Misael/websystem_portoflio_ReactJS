@@ -32,8 +32,8 @@ export default function Footer() {
               Misael Cruz<span className="text-accent-400">.</span>
             </p>
             <p className="mt-3 text-sm leading-relaxed text-zinc-500">
-              Analista de BI e desenvolvedor. Escrevo e gravo sobre os projetos
-              que construo com dados, automação e IA.
+              Tech Lead de dados, automação e IA. Escrevo e gravo sobre os
+              projetos que construo com o meu time.
             </p>
           </div>
 
