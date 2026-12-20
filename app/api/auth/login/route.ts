@@ -17,8 +17,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Requisição inválida" }, { status: 400 });
   }
 
-  // Sem ADMIN_PASSWORD configurada, usa "admin" como padrão de desenvolvimento.
-  const expected = getAdminPassword() || "admin";
+  const expected = getAdminPassword();
+  if (!expected) {
+    return NextResponse.json(
+      { error: "Painel desativado: defina ADMIN_PASSWORD no ambiente." },
+      { status: 503 },
+    );
+  }
   if (password !== expected) {
     return NextResponse.json({ error: "Senha incorreta" }, { status: 401 });
   }
