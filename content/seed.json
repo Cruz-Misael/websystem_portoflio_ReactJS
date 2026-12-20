@@ -7,12 +7,27 @@
       "group": "automacoes-ia",
       "category": "Automação & IA",
       "shortDesc": "Vite • React • Spring Boot • MariaDB • Docker • n8n • Gemini • Power BI",
-      "tags": ["Vite", "React", "Spring Boot", "MariaDB", "Docker", "n8n", "Gemini", "Power BI"],
+      "tags": [
+        "Vite",
+        "React",
+        "Spring Boot",
+        "MariaDB",
+        "Docker",
+        "n8n",
+        "Gemini",
+        "Power BI"
+      ],
       "longDesc": "Plataforma criada para lidar com o alto volume de demandas do time de desenvolvimento, que dificultava a definição de prazos confiáveis e reduzia a visibilidade para clientes e áreas internas.\n\nA solução usa IA treinada com o histórico de demandas concluídas — considerando complexidade, tamanho do projeto, tempos médios de execução e backlog ativo — para estimar prazos de forma automática e mais precisa.\n\nA plataforma também consolida tudo em um dashboard de gestão, com visão clara de status, prioridades, capacidade do time e previsões de entrega.\n\nResultados:\n• Maior previsibilidade e transparência nos prazos\n• Redução de conflitos e retrabalho na gestão de demandas\n• Otimização do planejamento do time de desenvolvimento\n• Economia estimada de R$ 81.991,15",
       "gallery": [],
       "highlights": [
-        { "label": "Tempo poupado", "value": "-5%" },
-        { "label": "Economia", "value": "R$ 82 mil" }
+        {
+          "label": "Tempo poupado",
+          "value": "-5%"
+        },
+        {
+          "label": "Economia",
+          "value": "R$ 82 mil"
+        }
       ],
       "liveUrl": "",
       "repoUrl": "",
@@ -26,13 +41,27 @@
       "group": "automacoes-ia",
       "category": "Automação & Integração",
       "shortDesc": "n8n • MariaDB • APIs RESTful",
-      "tags": ["n8n", "MariaDB", "APIs RESTful", "Rate Limiting"],
+      "tags": [
+        "n8n",
+        "MariaDB",
+        "APIs RESTful",
+        "Rate Limiting"
+      ],
       "longDesc": "Projeto criado para automatizar a geração de relatórios de indicadores de suporte técnico da Sebratel, antes feita manualmente, de forma lenta e sujeita a erros pelo grande volume de dados vindos de plataformas de mensageria.\n\nA solução foi implementada em n8n, com consumo estruturado de APIs RESTful, paginação controlada, tratamento de rate limit, timeout e execução agendada em intervalos de 60 minutos — garantindo estabilidade e evitando sobrecarga nos servidores de origem.\n\nResultados:\n• Economia de aproximadamente 240 horas operacionais\n• Redução de 10% nos cancelamentos de clientes\n• Maior confiabilidade e agilidade na análise dos dados\n• Economia total de R$ 442.096,41",
       "gallery": [],
       "highlights": [
-        { "label": "Horas poupadas", "value": "240" },
-        { "label": "Cancelamentos", "value": "-10%" },
-        { "label": "Economia", "value": "R$ 442 mil" }
+        {
+          "label": "Horas poupadas",
+          "value": "240"
+        },
+        {
+          "label": "Cancelamentos",
+          "value": "-10%"
+        },
+        {
+          "label": "Economia",
+          "value": "R$ 442 mil"
+        }
       ],
       "liveUrl": "",
       "repoUrl": "",
@@ -46,12 +75,24 @@
       "group": "dados",
       "category": "Business Intelligence",
       "shortDesc": "Power BI • Databricks • DAX • SQL — rollout global em múltiplas plantas",
-      "tags": ["Power BI", "Databricks", "DAX", "SQL", "OEE"],
+      "tags": [
+        "Power BI",
+        "Databricks",
+        "DAX",
+        "SQL",
+        "OEE"
+      ],
       "longDesc": "Em parceria com um colega da Índia, desenvolvi um dashboard em Power BI focado em Overall Equipment Efficiency (OEE), dando visão clara de eficiência operacional para tomada de decisão orientada a dados.\n\n• Power BI + Databricks\n• DAX, M e procedures SQL\n• Rollout global em plantas de 5 países",
       "gallery": [],
       "highlights": [
-        { "label": "Economia", "value": "+100k" },
-        { "label": "Plantas", "value": "5 países" }
+        {
+          "label": "Economia",
+          "value": "+100k"
+        },
+        {
+          "label": "Plantas",
+          "value": "5 países"
+        }
       ],
       "liveUrl": "",
       "repoUrl": "",
@@ -62,10 +103,10 @@
   "experiences": [
     {
       "id": "sebratel-dev",
-      "role": "Analista de BI & Desenvolvedor",
+      "role": "Tech Lead de Dados, Automação e IA",
       "company": "Sebratel",
       "period": "2024 — Atual",
-      "description": "Desenvolvimento de plataformas com IA aplicada, automações em n8n e dashboards de gestão. Combino visão de negócio, engenharia de dados e desenvolvimento para criar soluções completas.",
+      "description": "Lidero o time de Desenvolvimento e Inteligência: sistemas, automação de processos e inteligência de dados. Priorizo a fila pelo ganho de cada escopo, monto a base em que o time constrói (login único, Data Hub, automações sem senha no código) e meço a entrega todo mês. Do 1º semestre de 2025 ao 2º de 2026, o time foi de 13 para 64 entregas por mês, e as entregas no prazo subiram de 45% para 76%.",
       "media": [],
       "createdAt": "2024-01-01T00:00:00.000Z"
     },

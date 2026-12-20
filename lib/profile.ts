@@ -3,7 +3,7 @@
 export const PROFILE = {
   name: "Misael Cruz",
   firstName: "Misael",
-  role: "Analista de BI & Desenvolvedor",
+  role: "Tech Lead de Dados, Automação e IA",
   // Foto do topo da home: salve em public/me.jpg (quadrada, 600x600 ou mais)
   // e troque para "/me.jpg". Vazio = avatar com as iniciais.
   photo: "",

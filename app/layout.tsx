@@ -11,9 +11,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Misael Cruz — Analista de BI & Desenvolvedor",
+  title: "Misael Cruz — Tech Lead de Dados, Automação e IA",
   description:
-    "Transformo dados, automações e IA em produtos modernos, escaláveis e orientados a impacto real no negócio.",
+    "Lidero o time de Desenvolvimento e Inteligência da Sebratel. Casos reais, blog e vídeos sobre dados, automação e IA em produção.",
 };
 
 export default function RootLayout({

@@ -6,6 +6,10 @@ import type { Experience } from "@/lib/content-types";
 
 const skillGroups = [
   {
+    title: "Liderança & Gestão",
+    skills: ["Priorização por ganho", "KPIs e metas do time", "Trilhas de carreira e PDI", "Roadmap e programas"],
+  },
+  {
     title: "Dados & BI",
     skills: ["Power BI", "Databricks", "DAX", "SQL", "OEE"],
   },
@@ -41,17 +45,19 @@ export default function AboutView({
         >
           <p className="mb-3 text-sm font-medium text-accent-400">Sobre mim</p>
           <h1 className="text-4xl font-semibold leading-tight tracking-tight text-sheen md:text-5xl">
-            Dados, engenharia e produto — no mesmo lugar
+            Lidero um time que constrói o que a empresa usa todo dia
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-zinc-300">
-            Sou analista de dados e desenvolvedor com foco em transformar
-            problemas complexos em soluções claras, escaláveis e orientadas a
-            resultado.
+            Sou Tech Lead de dados, automação e IA na Sebratel. Lidero o time de
+            Desenvolvimento e Inteligência: sistemas, automação de processos e
+            inteligência de dados.
           </p>
           <p className="mt-4 leading-relaxed text-zinc-400">
-            Minha trajetória passa por Business Intelligence, automação,
-            desenvolvimento de sistemas e projetos com times multidisciplinares
-            e internacionais.
+            Meu trabalho tem três partes: decidir o que vale construir pelo
+            ganho, montar a base em que o time constrói rápido e com segurança,
+            e medir se a entrega mudou alguma coisa. Comecei em BI e Indústria
+            4.0 na John Deere, com times de vários países, e sigo programando
+            no dia a dia.
           </p>
         </motion.div>
 

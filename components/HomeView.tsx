@@ -1,17 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Github, Linkedin, Youtube } from "lucide-react";
+import CaseCard from "@/components/CaseCard";
 import PostCard from "@/components/PostCard";
+import { CASES, PRINCIPLES, TEAM_STATS } from "@/lib/cases";
 import { projectTags, type Experience, type Project } from "@/lib/content-types";
 import type { PostMeta } from "@/lib/posts";
 import { PROFILE } from "@/lib/profile";
 import type { Week } from "@/lib/roadmap";
-
-const stats = [
-  { value: "R$ 500 mil+", label: "de economia gerada em projetos" },
-  { value: "5 países", label: "no rollout do dashboard de OEE" },
-  { value: "240 h+", label: "operacionais poupadas com automação" },
-];
 
 const certifications = [
   {
@@ -79,14 +75,16 @@ export default function HomeView({ hasPhoto, projects, experiences, posts, study
 
       <div className="mt-7 space-y-4 text-[1.0625rem] leading-relaxed text-zinc-300">
         <p>
-          Trabalho com dados, automação e IA aplicada na Sebratel, um provedor
-          de internet. Antes passei pela John Deere, no time de Indústria 4.0,
-          com BI industrial e Digital Twin.
+          Lidero o time de Desenvolvimento e Inteligência da Sebratel, um
+          provedor de internet: sistemas, automação de processos e dados que o
+          resto da empresa usa todo dia. Escolho o que vale construir pelo
+          ganho, monto a base em que o time constrói e meço se a entrega mudou
+          alguma coisa. E sigo programando boa parte dela.
         </p>
         <p>
-          Aqui eu documento os projetos que construo, por escrito e em vídeo, e
-          estudo IA em produção em público: cada semana vira um post, um
-          episódio e uma peça de um projeto final.
+          Antes passei pela John Deere, no time de Indústria 4.0, com BI
+          industrial e Digital Twin. Aqui eu documento os projetos por escrito
+          e em vídeo, e estudo IA em produção em público.
         </p>
       </div>
 
@@ -109,6 +107,37 @@ export default function HomeView({ hasPhoto, projects, experiences, posts, study
           Fale comigo
         </Link>
       </div>
+
+      {/* Números do time */}
+      <section className="mt-12 grid gap-6 border-y border-zinc-800 py-7 sm:grid-cols-3">
+        {TEAM_STATS.map((s) => (
+          <div key={s.label}>
+            <p className="text-2xl font-semibold tracking-tight text-zinc-100">{s.value}</p>
+            <p className="mt-1 text-sm leading-snug text-zinc-500">{s.label}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* Como eu gero valor */}
+      <Section title="Como eu gero valor">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {PRINCIPLES.map((p, i) => (
+            <div key={p.title}>
+              <p className="text-xs tabular-nums text-accent-400">0{i + 1}</p>
+              <p className="mt-1 font-semibold text-zinc-100">{p.title}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">{p.text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-10 text-sm font-medium uppercase tracking-wider text-zinc-500">
+          Casos reais
+        </p>
+        <div className="mt-4 space-y-5">
+          {CASES.map((c) => (
+            <CaseCard key={c.id} item={c} />
+          ))}
+        </div>
+      </Section>
 
       {/* Estudando agora */}
       <Section title="O que estou estudando" href="/estudos" linkLabel="ver o roteiro">
@@ -140,7 +169,7 @@ export default function HomeView({ hasPhoto, projects, experiences, posts, study
 
       {/* Projetos */}
       {projects.length > 0 && (
-        <Section title="Projetos" href="/projects" linkLabel="ver todos">
+        <Section title="Outros projetos" href="/projects" linkLabel="ver todos">
           <div className="space-y-3">
             {projects.map((p) => (
               <ProjectRow key={p.id} project={p} />
@@ -161,16 +190,6 @@ export default function HomeView({ hasPhoto, projects, experiences, posts, study
           </div>
         )}
       </Section>
-
-      {/* Números */}
-      <section className="mt-16 grid gap-6 border-y border-zinc-800 py-8 sm:grid-cols-3">
-        {stats.map((s) => (
-          <div key={s.label}>
-            <p className="text-2xl font-semibold tracking-tight text-zinc-100">{s.value}</p>
-            <p className="mt-1 text-sm text-zinc-500">{s.label}</p>
-          </div>
-        ))}
-      </section>
 
       {/* Experiência */}
       {experiences.length > 0 && (
