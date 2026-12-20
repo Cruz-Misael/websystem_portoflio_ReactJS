@@ -8,12 +8,13 @@ import {
   MessageCircle,
   ArrowUpRight,
 } from "lucide-react";
+import { PROFILE } from "@/lib/profile";
 
 // Ajuste seus links aqui (ou peça para eu automatizar isso também).
 const CONTACT = {
-  email: "misael.cruz@sebratel.com.br",
-  linkedin: "https://www.linkedin.com/in/misael-cruz",
-  github: "https://github.com/",
+  email: PROFILE.email,
+  linkedin: PROFILE.links.linkedin,
+  github: PROFILE.links.github,
   whatsapp: "", // ex: https://wa.me/55DDDNUMERO
 };
 

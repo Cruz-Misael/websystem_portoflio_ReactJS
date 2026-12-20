@@ -42,7 +42,7 @@ export default function ProjectsView({ projects }: { projects: Project[] }) {
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="mb-10 max-w-2xl"
       >
-        <p className="mb-3 text-sm font-medium text-accent-400">Serviços</p>
+        <p className="mb-3 text-sm font-medium text-accent-400">Portfólio</p>
         <h1 className="text-4xl font-semibold tracking-tight text-sheen md:text-5xl">
           Projetos
         </h1>
