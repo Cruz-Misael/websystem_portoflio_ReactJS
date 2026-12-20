@@ -4,23 +4,28 @@
 export const SESSION_COOKIE = "portfolio_admin";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 dias
 
-function getSecret(): string {
-  return (
-    process.env.ADMIN_SESSION_SECRET ||
-    process.env.ADMIN_PASSWORD ||
-    "dev-insecure-secret-change-me"
-  );
+const IS_PROD = process.env.NODE_ENV === "production";
+
+// Em produção não há padrão: sem segredo configurado, ninguém entra
+// (o segredo fixo de desenvolvimento está no código público do repositório).
+function getSecret(): string | null {
+  const secret = process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_PASSWORD;
+  if (secret) return secret;
+  return IS_PROD ? null : "dev-insecure-secret-change-me";
 }
 
-export function getAdminPassword(): string | undefined {
-  return process.env.ADMIN_PASSWORD;
+/** Senha do painel. Em desenvolvimento, sem a variável, vale "admin". */
+export function getAdminPassword(): string | null {
+  return process.env.ADMIN_PASSWORD || (IS_PROD ? null : "admin");
 }
 
 async function hmac(message: string): Promise<string> {
+  const secret = getSecret();
+  if (!secret) throw new Error("ADMIN_SESSION_SECRET/ADMIN_PASSWORD ausente");
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey(
     "raw",
-    enc.encode(getSecret()),
+    enc.encode(secret),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign"],
@@ -43,7 +48,7 @@ export async function createSession(): Promise<string> {
 export async function verifySession(
   token: string | undefined | null,
 ): Promise<boolean> {
-  if (!token) return false;
+  if (!token || !getSecret()) return false;
   const dot = token.indexOf(".");
   if (dot < 0) return false;
   const payload = token.slice(0, dot);

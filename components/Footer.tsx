@@ -1,19 +1,22 @@
 import Link from "next/link";
 import { Mail, Linkedin, Github, ArrowUpRight } from "lucide-react";
+import { PROFILE } from "@/lib/profile";
 
 const socials = [
-  { icon: Mail, href: "mailto:misael.cruz@sebratel.com.br", label: "E-mail" },
+  { icon: Mail, href: `mailto:${PROFILE.email}`, label: "E-mail" },
   {
     icon: Linkedin,
-    href: "https://www.linkedin.com/in/misael-cruz",
+    href: PROFILE.links.linkedin,
     label: "LinkedIn",
   },
-  { icon: Github, href: "https://github.com/", label: "GitHub" },
+  { icon: Github, href: PROFILE.links.github, label: "GitHub" },
 ];
 
 const nav = [
   { href: "/", label: "Início" },
   { href: "/projects", label: "Projetos" },
+  { href: "/blog", label: "Blog" },
+  { href: "/estudos", label: "Estudos" },
   { href: "/about", label: "Sobre" },
   { href: "/contact", label: "Contato" },
 ];
@@ -29,8 +32,8 @@ export default function Footer() {
               Misael Cruz<span className="text-accent-400">.</span>
             </p>
             <p className="mt-3 text-sm leading-relaxed text-zinc-500">
-              Analista de BI e desenvolvedor. Transformo dados, automações e IA
-              em produtos orientados a impacto real no negócio.
+              Analista de BI e desenvolvedor. Escrevo e gravo sobre os projetos
+              que construo com dados, automação e IA.
             </p>
           </div>
 

@@ -10,6 +10,8 @@ import ThemeToggle from "@/components/ThemeToggle";
 const links = [
   { href: "/", label: "Início" },
   { href: "/projects", label: "Projetos" },
+  { href: "/blog", label: "Blog" },
+  { href: "/estudos", label: "Estudos" },
   { href: "/about", label: "Sobre" },
 ];
 
