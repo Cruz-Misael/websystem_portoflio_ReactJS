@@ -41,6 +41,19 @@ export const PHOTO_GROUPS: PhotoGroup[] = [
     ],
   },
   {
+    id: "john-deere",
+    title: "John Deere",
+    intro: "Indústria 4.0 na fábrica: BI industrial, OEE e Digital Twin.",
+    photos: [
+      p("john-deere/feira-de-melhorias", "Com o time na 1ª Feira de Melhorias", "Misael numa selfie com cerca de dez colegas na entrada da 1ª Feira de Melhorias", 1280, 960),
+      p("john-deere/oee-ignition", "Painel de OEE no Ignition, na Feira de Melhorias", "Misael com dois colegas no estande do Ignition, com o painel de OEE na tela", 1280, 960),
+      p("john-deere/cabine-trator", "Na cabine de um trator John Deere", "Misael sentado na cabine de um trator, de jaqueta da John Deere"),
+      p("john-deere/time-patio", "Com o time no pátio de tratores", "Misael numa selfie com quatro colegas de boné da John Deere em frente aos tratores", 1280, 960),
+      p("john-deere/time-reuniao", "Mão na massa com o time", "Misael numa selfie com três colegas trabalhando nos notebooks numa sala de reunião", 1280, 960),
+      p("john-deere/trator-campo", "Trator no campo", "Trator verde da John Deere no gramado, com céu azul"),
+    ],
+  },
+  {
     id: "esportes",
     title: "Esportes",
     intro: "O que me tira da frente da tela.",
@@ -64,11 +77,20 @@ export const PHOTO_GROUPS: PhotoGroup[] = [
   },
 ];
 
-// Recorte da home: uma de cada assunto.
-export const HOME_TEAM = [PHOTO_GROUPS[0].photos[0], PHOTO_GROUPS[0].photos[2]];
-export const HOME_LIFE = [
-  PHOTO_GROUPS[1].photos[0],
-  PHOTO_GROUPS[1].photos[1],
-  PHOTO_GROUPS[2].photos[0],
-  PHOTO_GROUPS[1].photos[2],
-];
+// Recorte da home, pelo nome do arquivo (sem a extensão).
+const ALL = PHOTO_GROUPS.flatMap((g) => g.photos);
+const pick = (...names: string[]) =>
+  names.map((n) => {
+    const ph = ALL.find((x) => x.src === `/fotos/${n}.webp`);
+    if (!ph) throw new Error(`Foto não catalogada: ${n}`);
+    return ph;
+  });
+
+export const HOME_TEAM = pick("sebratel/time-trabalhando", "sebratel/time-evento");
+export const HOME_DEERE = pick("john-deere/oee-ignition", "john-deere/cabine-trator");
+export const HOME_LIFE = pick(
+  "pessoal/jiu-jitsu-faixa",
+  "pessoal/corrida-de-aventura",
+  "pessoal/secops-summit-2025",
+  "pessoal/corrida-de-rua",
+);
