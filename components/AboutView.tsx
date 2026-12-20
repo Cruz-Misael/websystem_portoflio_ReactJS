@@ -1,8 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Briefcase } from "lucide-react";
+import PhotoGallery from "@/components/PhotoGallery";
 import type { Experience } from "@/lib/content-types";
+import { PHOTO_GROUPS, PORTRAIT } from "@/lib/photos";
 
 const skillGroups = [
   {
@@ -61,13 +64,24 @@ export default function AboutView({
           </p>
         </motion.div>
 
-        {/* Painel de competências */}
+        {/* Retrato + painel de competências */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease, delay: 0.15 }}
-          className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-7 backdrop-blur md:p-8"
+          className="space-y-6"
         >
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
+            <Image
+              src={PORTRAIT.src}
+              alt={PORTRAIT.alt}
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 520px"
+              className="object-cover object-[50%_30%]"
+            />
+          </div>
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-7 backdrop-blur md:p-8">
           <h2 className="mb-6 text-sm font-medium uppercase tracking-wider text-zinc-500">
             Competências técnicas
           </h2>
@@ -89,6 +103,7 @@ export default function AboutView({
                 </div>
               </div>
             ))}
+          </div>
           </div>
         </motion.div>
       </div>
@@ -152,6 +167,22 @@ export default function AboutView({
           </div>
         )}
       </motion.div>
+
+      {/* Fotos */}
+      <div id="fotos" className="mt-28 max-w-4xl scroll-mt-28">
+        <h2 className="text-3xl font-semibold tracking-tight text-sheen md:text-4xl">
+          Fotos
+        </h2>
+        <div className="mt-10 space-y-14">
+          {PHOTO_GROUPS.map((g) => (
+            <section key={g.id}>
+              <h3 className="text-lg font-semibold tracking-tight text-zinc-100">{g.title}</h3>
+              <p className="mb-5 mt-1 text-sm text-zinc-500">{g.intro}</p>
+              <PhotoGallery photos={g.photos} />
+            </section>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

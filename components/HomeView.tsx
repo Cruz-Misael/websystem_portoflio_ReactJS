@@ -2,9 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Github, Linkedin, Youtube } from "lucide-react";
 import CaseCard from "@/components/CaseCard";
+import PhotoGallery from "@/components/PhotoGallery";
 import PostCard from "@/components/PostCard";
 import { CASES, PRINCIPLES, TEAM_STATS } from "@/lib/cases";
 import { projectTags, type Experience, type Project } from "@/lib/content-types";
+import { HOME_LIFE, HOME_TEAM } from "@/lib/photos";
 import type { PostMeta } from "@/lib/posts";
 import { PROFILE } from "@/lib/profile";
 import type { Week } from "@/lib/roadmap";
@@ -117,6 +119,17 @@ export default function HomeView({ hasPhoto, projects, experiences, posts, study
           </div>
         ))}
       </section>
+
+      {/* O time por trás dos números */}
+      <div className="mt-8">
+        <PhotoGallery photos={HOME_TEAM} />
+        <p className="mt-3 text-sm text-zinc-500">
+          O time por trás desses números.{" "}
+          <Link href="/about#fotos" className="text-zinc-400 underline-offset-4 hover:text-zinc-100 hover:underline">
+            Mais fotos
+          </Link>
+        </p>
+      </div>
 
       {/* Como eu gero valor */}
       <Section title="Como eu gero valor">
@@ -243,6 +256,14 @@ export default function HomeView({ hasPhoto, projects, experiences, posts, study
             </a>
           ))}
         </div>
+      </Section>
+
+      {/* Fora do trabalho */}
+      <Section title="Fora do trabalho" href="/about#fotos" linkLabel="ver todas as fotos">
+        <p className="-mt-1 mb-5 text-zinc-400">
+          Jiu-jitsu, corrida e evento de tecnologia sempre que dá.
+        </p>
+        <PhotoGallery photos={HOME_LIFE} cols={4} sizes="(max-width: 640px) 50vw, 180px" />
       </Section>
 
       {/* Recomendações */}
