@@ -26,12 +26,28 @@ export const PROJECT_GROUPS: { id: ProjectGroupId; label: string }[] = [
   { id: "sistemas", label: "Sistemas" },
 ];
 
+// ---------------------------------------------------------------------------
+// Onde o projeto foi feito. Separa o que entreguei como funcionário do que
+// faço por conta própria (freela e produtos).
+// ---------------------------------------------------------------------------
+export type ProjectOrigin = "sebratel" | "john-deere" | "freela" | "pessoal";
+export type ProjectSide = "empresa" | "proprio";
+
+export const PROJECT_ORIGINS: { id: ProjectOrigin; label: string; side: ProjectSide }[] = [
+  { id: "sebratel", label: "Sebratel", side: "empresa" },
+  { id: "john-deere", label: "John Deere", side: "empresa" },
+  { id: "freela", label: "Freela", side: "proprio" },
+  { id: "pessoal", label: "Projeto pessoal", side: "proprio" },
+];
+
 export type Project = {
   id: string;
   year: string;
   title: string;
   // Área de atuação para o filtro da tela de Projetos.
   group?: ProjectGroupId;
+  // Onde foi feito (empresa, freela ou pessoal). Sem valor: ver projectOrigin().
+  origin?: ProjectOrigin;
   // Rótulo descritivo livre exibido no card (ex: "Business Intelligence").
   category: string;
   shortDesc: string;
@@ -90,6 +106,34 @@ export function projectGroup(p: Project): ProjectGroupId {
     return "dados";
   if (/(automa|ia|a\.i|intelig[êe]ncia)/.test(c)) return "automacoes-ia";
   return "sistemas";
+}
+
+// Projetos cadastrados antes do campo "origin" existir.
+const ORIGIN_BY_TITLE: Record<string, ProjectOrigin> = {
+  "ai-powered task prioritization platform": "sebratel",
+  "automação de indicadores via apis": "sebratel",
+  "plataforma de recrutamento e seleção": "sebratel",
+  "justo rateio": "freela",
+  "dashboard de oee industrial": "john-deere",
+  "manufacturing design tracking tool": "john-deere",
+  "analises de pré-tratamento pintura": "john-deere",
+  "fap electrônica": "john-deere",
+  "sistema de rastreio de ferramentas": "john-deere",
+  "manutenção produtiva total": "john-deere",
+};
+
+/** Onde o projeto foi feito: usa `origin`; senão a lista acima; senão o ano. */
+export function projectOrigin(p: Project): ProjectOrigin {
+  if (p.origin && PROJECT_ORIGINS.some((o) => o.id === p.origin)) return p.origin;
+  const known = ORIGIN_BY_TITLE[(p.title || "").trim().toLowerCase()];
+  if (known) return known;
+  const text = `${p.shortDesc} ${p.longDesc}`.toLowerCase();
+  if (/freela|freelance/.test(text)) return "freela";
+  return Number(p.year) <= 2023 ? "john-deere" : "sebratel";
+}
+
+export function originInfo(id: ProjectOrigin) {
+  return PROJECT_ORIGINS.find((o) => o.id === id)!;
 }
 
 export function groupLabel(id: ProjectGroupId): string {

@@ -4,10 +4,18 @@ import { ArrowRight, ArrowUpRight, Github, Linkedin, Youtube } from "lucide-reac
 import CaseCard from "@/components/CaseCard";
 import PhotoGallery from "@/components/PhotoGallery";
 import PostCard from "@/components/PostCard";
+import ProductCard from "@/components/ProductCard";
 import { CASES, PRINCIPLES, TEAM_STATS } from "@/lib/cases";
-import { projectTags, type Experience, type Project } from "@/lib/content-types";
+import {
+  originInfo,
+  projectOrigin,
+  projectTags,
+  type Experience,
+  type Project,
+} from "@/lib/content-types";
 import { HOME_DEERE, HOME_LIFE, HOME_TEAM } from "@/lib/photos";
 import type { PostMeta } from "@/lib/posts";
+import { PRODUCTS } from "@/lib/products";
 import { PROFILE } from "@/lib/profile";
 import type { Week } from "@/lib/roadmap";
 
@@ -49,13 +57,21 @@ const testimonials = [
 
 type Props = {
   hasPhoto: boolean;
-  projects: Project[];
+  workProjects: Project[];
+  ownProjects: Project[];
   experiences: Experience[];
   posts: PostMeta[];
   study: { done: number; total: number; current: Week };
 };
 
-export default function HomeView({ hasPhoto, projects, experiences, posts, study }: Props) {
+export default function HomeView({
+  hasPhoto,
+  workProjects,
+  ownProjects,
+  experiences,
+  posts,
+  study,
+}: Props) {
   const socials = [
     { icon: Github, label: "GitHub", href: PROFILE.links.github },
     { icon: Linkedin, label: "LinkedIn", href: PROFILE.links.linkedin },
@@ -77,16 +93,21 @@ export default function HomeView({ hasPhoto, projects, experiences, posts, study
 
       <div className="mt-7 space-y-4 text-[1.0625rem] leading-relaxed text-zinc-300">
         <p>
-          Lidero o time de Desenvolvimento e Inteligência da Sebratel, um
-          provedor de internet: sistemas, automação de processos e dados que o
-          resto da empresa usa todo dia. Escolho o que vale construir pelo
-          ganho, monto a base em que o time constrói e meço se a entrega mudou
-          alguma coisa. E sigo programando boa parte dela.
+          <span className="font-medium text-zinc-100">No trabalho</span>, lidero
+          o time de Desenvolvimento e Inteligência da Sebratel, um provedor de
+          internet: sistemas, automação de processos e dados que o resto da
+          empresa usa todo dia. Antes, passei pela John Deere, no time de
+          Indústria 4.0.
         </p>
         <p>
-          Antes passei pela John Deere, no time de Indústria 4.0, com BI
-          industrial e Digital Twin. Aqui eu documento os projetos por escrito
-          e em vídeo, e estudo IA em produção em público.
+          <span className="font-medium text-zinc-100">Por conta própria</span>,
+          construo produtos do zero: o Nexus Store, que roda numa loja de
+          verdade, o Nexus House, o app que organiza a minha casa, e o Nexus
+          Schedule, uma agenda online para pequenos negócios.
+        </p>
+        <p>
+          Aqui eu mostro os dois lados por escrito e em vídeo, e estudo IA em
+          produção em público.
         </p>
       </div>
 
@@ -110,8 +131,35 @@ export default function HomeView({ hasPhoto, projects, experiences, posts, study
         </Link>
       </div>
 
+      {/* Os dois lados */}
+      <nav aria-label="Os dois lados do meu trabalho" className="mt-10 grid gap-3 sm:grid-cols-2">
+        <SideLink
+          href="#trabalho"
+          n="01"
+          eyebrow="No trabalho"
+          title="Sebratel e John Deere"
+          text="Sistemas, automação e dados para a operação de quem me contrata, com resultado medido em entrega, prazo e dinheiro."
+        />
+        <SideLink
+          href="#produtos"
+          n="02"
+          eyebrow="Por conta própria"
+          title={PRODUCTS.map((p) => p.name).join(", ").replace(/, ([^,]*)$/, " e $1")}
+          text="Produtos que eu desenho, construo e mantenho sozinho, do banco de dados à página de venda."
+        />
+      </nav>
+
+      {/* 01 · No trabalho */}
+      <PartHeader
+        id="trabalho"
+        n="01"
+        eyebrow="No trabalho"
+        title="O que entrego para as empresas"
+        text="Hoje na Sebratel, liderando o time de Desenvolvimento e Inteligência. Antes, na John Deere."
+      />
+
       {/* Números do time */}
-      <section className="mt-12 grid gap-6 border-y border-zinc-800 py-7 sm:grid-cols-3">
+      <section className="mt-8 grid gap-6 border-y border-zinc-800 py-7 sm:grid-cols-3">
         {TEAM_STATS.map((s) => (
           <div key={s.label}>
             <p className="text-2xl font-semibold tracking-tight text-zinc-100">{s.value}</p>
@@ -152,6 +200,45 @@ export default function HomeView({ hasPhoto, projects, experiences, posts, study
         </div>
       </Section>
 
+      {/* Outros projetos no trabalho */}
+      {workProjects.length > 0 && (
+        <Section title="Outros projetos no trabalho" href="/projects?origem=empresas" linkLabel="ver todos">
+          <div className="space-y-3">
+            {workProjects.map((p) => (
+              <ProjectRow key={p.id} project={p} />
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {/* 02 · Por conta própria */}
+      <PartHeader
+        id="produtos"
+        n="02"
+        eyebrow="Por conta própria"
+        title="Produtos que eu construo"
+        text="Fora do emprego, faço produto do começo ao fim: entendo o problema, desenho a tela, escrevo o código, coloco no ar e cuido de quem usa."
+      />
+      <div className="mt-8 space-y-6">
+        {PRODUCTS.map((p) => (
+          <ProductCard key={p.id} product={p} />
+        ))}
+      </div>
+      {ownProjects.length > 0 && (
+        <div className="mt-10">
+          <p className="text-sm font-medium uppercase tracking-wider text-zinc-500">
+            Freelas e outros projetos
+          </p>
+          <div className="mt-4 space-y-3">
+            {ownProjects.map((p) => (
+              <ProjectRow key={p.id} project={p} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="mt-20 border-t border-zinc-800" />
+
       {/* Estudando agora */}
       <Section title="O que estou estudando" href="/estudos" linkLabel="ver o roteiro">
         <Link
@@ -179,17 +266,6 @@ export default function HomeView({ hasPhoto, projects, experiences, posts, study
           </div>
         </Link>
       </Section>
-
-      {/* Projetos */}
-      {projects.length > 0 && (
-        <Section title="Outros projetos" href="/projects" linkLabel="ver todos">
-          <div className="space-y-3">
-            {projects.map((p) => (
-              <ProjectRow key={p.id} project={p} />
-            ))}
-          </div>
-        </Section>
-      )}
 
       {/* Blog */}
       <Section title="Artigos e vídeos" href="/blog" linkLabel="ver todos">
@@ -293,6 +369,60 @@ export default function HomeView({ hasPhoto, projects, experiences, posts, study
   );
 }
 
+function SideLink({
+  href,
+  n,
+  eyebrow,
+  title,
+  text,
+}: {
+  href: string;
+  n: string;
+  eyebrow: string;
+  title: string;
+  text: string;
+}) {
+  return (
+    <a
+      href={href}
+      className="group block rounded-xl border border-zinc-800 bg-zinc-900/40 p-5 transition-colors hover:border-accent-500/40"
+    >
+      <p className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-accent-400">
+        <span>
+          {n} · {eyebrow}
+        </span>
+        <ArrowRight size={14} className="rotate-90 text-zinc-500 transition-transform group-hover:translate-y-0.5" />
+      </p>
+      <p className="mt-2 font-semibold text-zinc-100">{title}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">{text}</p>
+    </a>
+  );
+}
+
+function PartHeader({
+  id,
+  n,
+  eyebrow,
+  title,
+  text,
+}: {
+  id: string;
+  n: string;
+  eyebrow: string;
+  title: string;
+  text: string;
+}) {
+  return (
+    <header id={id} className="mt-24 scroll-mt-24 border-t border-zinc-800 pt-10">
+      <p className="text-xs font-medium uppercase tracking-wider text-accent-400">
+        {n} · {eyebrow}
+      </p>
+      <h2 className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">{title}</h2>
+      <p className="mt-2 max-w-2xl leading-relaxed text-zinc-400">{text}</p>
+    </header>
+  );
+}
+
 function Section({
   title,
   href,
@@ -350,16 +480,19 @@ function Avatar({ hasPhoto }: { hasPhoto: boolean }) {
 
 function ProjectRow({ project }: { project: Project }) {
   const tags = projectTags(project).slice(0, 5);
+  const origin = originInfo(projectOrigin(project));
   return (
     <Link
-      href="/projects"
+      href={`/projects?origem=${origin.side === "empresa" ? "empresas" : "proprios"}#${project.id}`}
       className="block rounded-xl border border-zinc-800 p-5 transition-colors hover:border-accent-500/40"
     >
       <div className="flex items-baseline justify-between gap-4">
         <p className="font-semibold text-zinc-100">{project.title}</p>
         <span className="shrink-0 text-xs tabular-nums text-zinc-500">{project.year}</span>
       </div>
-      <p className="mt-1 text-sm text-zinc-500">{project.category}</p>
+      <p className="mt-1 text-sm text-zinc-500">
+        <span className="text-zinc-300">{origin.label}</span> · {project.category}
+      </p>
       {project.highlights.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
           {project.highlights.map((h) => (

@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 import {
   PROJECT_GROUPS,
+  PROJECT_ORIGINS,
+  projectOrigin,
   type Content,
   type Highlight,
   type MediaItem,
@@ -307,6 +309,7 @@ const emptyProject = {
   title: "",
   year: String(new Date().getFullYear()),
   group: "sistemas",
+  origin: "sebratel",
   category: "",
   shortDesc: "",
   longDesc: "",
@@ -361,6 +364,7 @@ function ProjectSection({
       title: p.title,
       year: p.year,
       group: p.group ?? "sistemas",
+      origin: projectOrigin(p),
       category: p.category,
       shortDesc: p.shortDesc,
       longDesc: p.longDesc,
@@ -490,6 +494,19 @@ function ProjectSection({
             </select>
           </Field>
         </div>
+        <Field label="Onde foi feito (separa empresa de conta própria)">
+          <select
+            value={form.origin}
+            onChange={(e) => setForm({ ...form, origin: e.target.value })}
+            className={inputCls}
+          >
+            {PROJECT_ORIGINS.map((o) => (
+              <option key={o.id} value={o.id}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </Field>
         <Field label="Rótulo descritivo (aparece no card)">
           <input
             value={form.category}
