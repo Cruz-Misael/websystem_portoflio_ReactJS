@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/auth";
 import { getContent, saveContent } from "@/lib/store";
-import { Content, Experience, PROJECT_GROUPS, Project } from "@/lib/content-types";
+import { Content, Experience, PROJECT_GROUPS, PROJECT_ORIGINS, Project } from "@/lib/content-types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,6 +26,9 @@ function projectFields(d: Record<string, unknown>) {
     group: PROJECT_GROUPS.some((g) => g.id === d.group)
       ? (d.group as Project["group"])
       : "sistemas",
+    origin: PROJECT_ORIGINS.some((o) => o.id === d.origin)
+      ? (d.origin as Project["origin"])
+      : undefined,
     category: String(d.category ?? "Projeto"),
     shortDesc: String(d.shortDesc ?? ""),
     longDesc: String(d.longDesc ?? ""),
